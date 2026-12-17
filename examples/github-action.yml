@@ -1,0 +1,26 @@
+# Weekly Core Web Vitals check: copy to .github/workflows/pagespeed.yml in your site's repo,
+# add your Apify API token as the repository secret APIFY_TOKEN, and list your pages in urls.txt.
+# The job fails when a page's performance score dropped since the previous run, and report.csv is kept as an artifact.
+name: PageSpeed check
+on:
+  schedule:
+    - cron: '0 6 * * 1' # Mondays 06:00 UTC
+  workflow_dispatch:
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install apify-client@3
+      - run: node examples/audit.mjs urls.txt
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          FAIL_ON_DROP: 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pagespeed-report
+          path: report.csv

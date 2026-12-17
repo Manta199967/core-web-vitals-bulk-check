@@ -1,0 +1,13 @@
+{
+  "name": "core-web-vitals-bulk-check",
+  "private": true,
+  "type": "module",
+  "description": "Examples: check PageSpeed scores and Core Web Vitals for many URLs at once, export CSV, and catch score drops in CI.",
+  "scripts": {
+    "audit": "node examples/audit.mjs"
+  },
+  "dependencies": {
+    "apify-client": "^3.0.0"
+  },
+  "license": "MIT"
+}
