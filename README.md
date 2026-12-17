@@ -29,7 +29,7 @@ https://www.wikipedia.org/,mobile,ok,100,93,100,92,passed,1251,97,0,1363,0,,fals
 https://web.dev/,mobile,ok,65,90,96,92,failed,2966,216,0.01,2552,1285,-11,true,Render-blocking requests
 ```
 
-web.dev fails Core Web Vitals on real users' phones because its LCP is 2.97 s (the limit is 2.5 s), and its lab score dropped 11 points since the previous run.
+web.dev fails Core Web Vitals on real users' phones: LCP is 2.97 s (good is up to 2.5 s) and INP is 216 ms (good is up to 200 ms). Its lab performance score also dropped 11 points since the previous run.
 
 ## Run it
 
